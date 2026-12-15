@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Shop All Essentials — NESTORA</title>
+  <meta name="description" content="Browse 40 curated Nestora home essentials across Lighting, Textiles, Decor, and Atmosphere." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body data-page="shop">
+  <!-- HEADER -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="index.html" class="brand" aria-label="Nestora Home">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M5 14.8L18 4L31 14.8V30C31 30.8284 30.3284 31.5 29.5 31.5H21.8V22.2C21.8 20.1013 20.0987 18.4 18 18.4C15.9013 18.4 14.2 20.1013 14.2 22.2V31.5H6.5C5.67157 31.5 5 30.8284 5 30V14.8Z" fill="#181615"/>
+          </svg>
+        </span>
+        <span class="brand-text">
+          <span class="brand-name">NESTORA</span>
+          <span class="brand-tagline">Home Lives Brighter</span>
+        </span>
+      </a>
+
+      <nav class="main-nav" aria-label="Primary Navigation">
+        <a href="index.html" class="nav-link">Home</a>
+
+        <div class="nav-item has-dropdown">
+          <button class="nav-link dropdown-trigger is-active" type="button" aria-expanded="false">
+            Shop
+            <svg class="chevron" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+              <path d="M4 6L8 10L12 6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </button>
+          <div class="dropdown-menu">
+            <a href="shop.html" class="dropdown-item" data-shop-cat="all">All Products (40)</a>
+            <a href="shop.html?category=Lighting" class="dropdown-item" data-shop-cat="Lighting">Lighting (10)</a>
+            <a href="shop.html?category=Textiles" class="dropdown-item" data-shop-cat="Textiles">Textiles (10)</a>
+            <a href="shop.html?category=Decor" class="dropdown-item" data-shop-cat="Decor">Decor (10)</a>
+            <a href="shop.html?category=Atmosphere" class="dropdown-item" data-shop-cat="Atmosphere">Atmosphere (10)</a>
+          </div>
+        </div>
+
+        <a href="collections.html" class="nav-link">Collections</a>
+        <a href="about.html" class="nav-link">About</a>
+        <a href="contact.html" class="nav-link">Contact</a>
+      </nav>
+
+      <div class="header-actions">
+        <button class="icon-btn cart-btn" id="openCartBtn" type="button" aria-label="Shopping Bag">
+          <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <path d="M6 8H18L19 20H5L6 8Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+            <path d="M9 8V6.5C9 4.84315 10.3431 3.5 12 3.5C13.6569 3.5 15 4.84315 15 6.5V8" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+          </svg>
+          <span class="cart-badge" id="cartBadge">0</span>
+        </button>
+        <button class="icon-btn mobile-menu-btn" id="mobileMenuBtn" type="button" aria-label="Open menu" aria-expanded="false">
+          <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <path d="M4 7H20M4 12H20M4 17H20" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <div class="mobile-nav" id="mobileNav" hidden>
+      <a href="index.html" class="mobile-nav-link">Home</a>
+      <a href="shop.html" class="mobile-nav-link is-active">Shop All Categories</a>
+      <a href="collections.html" class="mobile-nav-link">Collections (Featured)</a>
+      <a href="about.html" class="mobile-nav-link">About</a>
+      <a href="contact.html" class="mobile-nav-link">Contact</a>
+    </div>
+  </header>
+
+  <main>
+    <!-- SHOP PAGE BANNER + SEARCH -->
+    <section class="page-banner">
+      <div class="container shop-banner-flex">
+        <div>
+          <p class="hero-eyebrow">
+            <span class="eyebrow-line" aria-hidden="true"></span>
+            <span>COMPLETE CATALOG · 10 ITEMS PER CATEGORY</span>
+          </p>
+          <h1 class="page-title">SHOP ALL ESSENTIALS</h1>
+          <p class="page-lead">
+            Jelajahi 40 produk berbeda di 4 kategori utama: Lighting, Textiles, Decor, dan Atmosphere.
+          </p>
+        </div>
+
+        <!-- SEARCH BAR EXCLUSIVELY IN SHOP TAB -->
+        <div class="shop-search-box" role="search">
+          <svg class="search-icon" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <circle cx="11" cy="11" r="7" stroke="currentColor" stroke-width="1.7"/>
+            <path d="M16.5 16.5L21 21" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/>
+          </svg>
+          <input
+            type="search"
+            id="shopSearchInput"
+            placeholder="Search products, materials, or scents..."
+            aria-label="Search shop products"
+            autocomplete="off"
+          />
+          <button type="button" class="search-clear-btn" id="shopSearchClear" hidden aria-label="Clear search">Clear</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- SHOP CATALOG -->
+    <section class="shop-section">
+      <div class="container">
+        <div class="shop-controls-bar">
+          <div class="filter-pills" id="shopFilterPills" role="tablist" aria-label="Filter products by category">
+            <button class="filter-pill is-active" type="button" data-filter="all">All (40)</button>
+            <button class="filter-pill" type="button" data-filter="Lighting">Lighting (10)</button>
+            <button class="filter-pill" type="button" data-filter="Textiles">Textiles (10)</button>
+            <button class="filter-pill" type="button" data-filter="Decor">Decor (10)</button>
+            <button class="filter-pill" type="button" data-filter="Atmosphere">Atmosphere (10)</button>
+          </div>
+
+          <div class="shop-meta-actions">
+            <span class="results-count" id="shopResultsCount">Showing 40 products</span>
+            <label class="sort-wrap">
+              <span class="sr-only">Sort products</span>
+              <select id="sortSelect" class="sort-select">
+                <option value="featured">Sort: Default</option>
+                <option value="price-asc">Price: Low to High</option>
+                <option value="price-desc">Price: High to Low</option>
+                <option value="name-asc">Name: A to Z</option>
+              </select>
+            </label>
+          </div>
+        </div>
+
+        <div id="shopCatalogContainer"></div>
+      </div>
+    </section>
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-top">
+        <div class="footer-brand">
+          <a href="index.html" class="brand">
+            <span class="brand-mark" aria-hidden="true">
+              <svg viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M5 14.8L18 4L31 14.8V30C31 30.8284 30.3284 31.5 29.5 31.5H21.8V22.2C21.8 20.1013 20.0987 18.4 18 18.4C15.9013 18.4 14.2 20.1013 14.2 22.2V31.5H6.5C5.67157 31.5 5 30.8284 5 30V14.8Z" fill="#181615"/>
+              </svg>
+            </span>
+            <span class="brand-text">
+              <span class="brand-name">NESTORA</span>
+              <span class="brand-tagline">Home Lives Brighter</span>
+            </span>
+          </a>
+          <p class="footer-about">
+            Curated home essentials that bring warmth, calm, and enduring beauty to modern living spaces.
+          </p>
+        </div>
+
+        <div class="footer-links">
+          <div>
+            <h3>Shop</h3>
+            <a href="shop.html?category=Lighting">Lighting</a>
+            <a href="shop.html?category=Textiles">Textiles</a>
+            <a href="shop.html?category=Decor">Decor</a>
+            <a href="shop.html?category=Atmosphere">Atmosphere</a>
+          </div>
+          <div>
+            <h3>Explore</h3>
+            <a href="collections.html">Collections</a>
+            <a href="about.html">About Nestora</a>
+            <a href="contact.html">Contact Studio</a>
+          </div>
+        </div>
+
+        <form class="newsletter-form" id="newsletterForm">
+          <h3>Stay Inspired</h3>
+          <p>Receive seasonal lookbooks and early access to limited home releases.</p>
+          <div class="newsletter-input-group">
+            <input type="email" id="newsletterEmail" placeholder="Enter your email" required aria-label="Email address" />
+            <button type="submit" class="btn btn-primary">Join</button>
+          </div>
+        </form>
+      </div>
+
+      <div class="footer-bottom">
+        <span>&copy; 2026 Nestora Home Studio. All rights reserved.</span>
+        <span>hello@nestorahome.studio</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- CART DRAWER -->
+  <div class="drawer-backdrop" id="drawerBackdrop" hidden></div>
+  <aside class="drawer" id="cartDrawer" aria-label="Shopping Bag" hidden>
+    <div class="drawer-header">
+      <h2>Your Bag (<span id="drawerCartCount">0</span>)</h2>
+      <button class="icon-btn" id="closeCartBtn" type="button" aria-label="Close bag">
+        <svg viewBox="0 0 24 24" fill="none">
+          <path d="M6 6L18 18M18 6L6 18" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/>
+        </svg>
+      </button>
+    </div>
+    <div class="shipping-meter">
+      <p id="shippingMessage">Add <strong>$50.00</strong> more for complimentary shipping</p>
+      <div class="meter-track"><div class="meter-fill" id="shippingFill"></div></div>
+    </div>
+    <div class="drawer-body" id="cartItemsContainer"></div>
+    <div class="drawer-footer">
+      <div class="subtotal-row">
+        <span>Subtotal</span>
+        <strong id="cartSubtotal">$0.00</strong>
+      </div>
+      <button class="btn btn-primary btn-full" id="checkoutBtn" type="button">Proceed to Checkout</button>
+    </div>
+  </aside>
+
+  <!-- QUICK VIEW MODAL -->
+  <div class="modal-backdrop" id="quickViewModal" hidden>
+    <div class="modal-card quickview-card" role="dialog" aria-modal="true" aria-labelledby="qvTitle">
+      <button class="icon-btn qv-close" id="closeQuickViewBtn" type="button" aria-label="Close product details">
+        <svg viewBox="0 0 24 24" fill="none">
+          <path d="M6 6L18 18M18 6L6 18" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/>
+        </svg>
+      </button>
+      <div class="qv-grid" id="quickViewContent"></div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+
+  <script src="js/data.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
