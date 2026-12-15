@@ -22,35 +22,39 @@
         </span>
         <span class="brand-text">
           <span class="brand-name">NESTORA</span>
-          <span class="brand-tagline">Home Lives Brighter</span>
+          <span class="brand-tagline" data-i18n="brandTagline">Home Lives Brighter</span>
         </span>
       </a>
 
       <nav class="main-nav" aria-label="Primary Navigation">
-        <a href="index.html" class="nav-link">Home</a>
+        <a href="index.html" class="nav-link" data-i18n="navHome">Home</a>
 
         <div class="nav-item has-dropdown">
           <button class="nav-link dropdown-trigger" type="button" aria-expanded="false">
-            Shop
+            <span data-i18n="navShop">Shop</span>
             <svg class="chevron" viewBox="0 0 16 16" fill="none" aria-hidden="true">
               <path d="M4 6L8 10L12 6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
             </svg>
           </button>
           <div class="dropdown-menu">
-            <a href="shop.html" class="dropdown-item">All Products (40)</a>
-            <a href="shop.html?category=Lighting" class="dropdown-item">Lighting (10)</a>
-            <a href="shop.html?category=Textiles" class="dropdown-item">Textiles (10)</a>
-            <a href="shop.html?category=Decor" class="dropdown-item">Decor (10)</a>
-            <a href="shop.html?category=Atmosphere" class="dropdown-item">Atmosphere (10)</a>
+            <a href="shop.html" class="dropdown-item" data-i18n="navAllProducts">All Products (40)</a>
+            <a href="shop.html?category=Lighting" class="dropdown-item" data-i18n="catLightingCount">Lighting (10)</a>
+            <a href="shop.html?category=Textiles" class="dropdown-item" data-i18n="catTextilesCount">Textiles (10)</a>
+            <a href="shop.html?category=Decor" class="dropdown-item" data-i18n="catDecorCount">Decor (10)</a>
+            <a href="shop.html?category=Atmosphere" class="dropdown-item" data-i18n="catAtmosphereCount">Atmosphere (10)</a>
           </div>
         </div>
 
-        <a href="collections.html" class="nav-link is-active">Collections</a>
-        <a href="about.html" class="nav-link">About</a>
-        <a href="contact.html" class="nav-link">Contact</a>
+        <a href="collections.html" class="nav-link is-active" data-i18n="navCollections">Collections</a>
+        <a href="about.html" class="nav-link" data-i18n="navAbout">About</a>
+        <a href="contact.html" class="nav-link" data-i18n="navContact">Contact</a>
       </nav>
 
       <div class="header-actions">
+        <div class="lang-switch" role="group" aria-label="Language switcher">
+          <button type="button" class="lang-btn is-active" data-lang="en">EN</button>
+          <button type="button" class="lang-btn" data-lang="id">ID</button>
+        </div>
         <button class="icon-btn cart-btn" id="openCartBtn" type="button" aria-label="Shopping Bag">
           <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
             <path d="M6 8H18L19 20H5L6 8Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
@@ -67,11 +71,11 @@
     </div>
 
     <div class="mobile-nav" id="mobileNav" hidden>
-      <a href="index.html" class="mobile-nav-link">Home</a>
-      <a href="shop.html" class="mobile-nav-link">Shop All Categories</a>
-      <a href="collections.html" class="mobile-nav-link is-active">Collections (Featured)</a>
-      <a href="about.html" class="mobile-nav-link">About</a>
-      <a href="contact.html" class="mobile-nav-link">Contact</a>
+      <a href="index.html" class="mobile-nav-link" data-i18n="navHome">Home</a>
+      <a href="shop.html" class="mobile-nav-link" data-i18n="navShopAllMobile">Shop All Categories</a>
+      <a href="collections.html" class="mobile-nav-link is-active" data-i18n="navCollectionsMobile">Collections (Featured)</a>
+      <a href="about.html" class="mobile-nav-link" data-i18n="navAbout">About</a>
+      <a href="contact.html" class="mobile-nav-link" data-i18n="navContact">Contact</a>
     </div>
   </header>
 
@@ -81,11 +85,11 @@
       <div class="container">
         <p class="hero-eyebrow">
           <span class="eyebrow-line" aria-hidden="true"></span>
-          <span>CURATED EDITS · PRODUK UNGGULAN</span>
+          <span data-i18n="collectionsEyebrow">CURATED EDITS · FEATURED PRODUCTS</span>
         </p>
-        <h1 class="page-title">SIGNATURE COLLECTIONS</h1>
-        <p class="page-lead">
-          Pilihan produk unggulan terbaik dari Nestora—dikurasi khusus untuk menghadirkan kehangatan, tekstur alami, dan ketenangan di setiap sudut ruangan.
+        <h1 class="page-title" data-i18n="collectionsTitle">SIGNATURE COLLECTIONS</h1>
+        <p class="page-lead" data-i18n="collectionsLead">
+          Our finest curated home essentials crafted to bring warmth, organic texture, and quiet comfort into every corner of your home.
         </p>
       </div>
     </section>
@@ -97,49 +101,49 @@
           <article class="edition-card">
             <img src="assets/images/banner-cozy-autumn.jpg" alt="Cozy Autumn Collection" />
             <div class="edition-overlay">
-              <span class="edition-kicker">Seasonal Highlight</span>
+              <span class="edition-kicker" data-i18n="edition1Kicker">Seasonal Highlight</span>
               <h2>COZY AUTUMN</h2>
-              <p>Lilin aromaterapi amber, selimut rajut hangat, dan keramik earth-tone.</p>
-              <a href="shop.html?category=Atmosphere" class="btn btn-light">Shop Atmosphere →</a>
+              <p data-i18n="edition1Desc">Amber aromatherapy candles, chunky knit throws, and warm earth-tone ceramics.</p>
+              <a href="shop.html?category=Atmosphere" class="btn btn-light" data-i18n="edition1Btn">Shop Atmosphere →</a>
             </div>
           </article>
 
           <article class="edition-card">
             <img src="assets/images/hero-autumn.jpg" alt="Earth and Stone Collection" />
             <div class="edition-overlay">
-              <span class="edition-kicker">Material Edit</span>
+              <span class="edition-kicker" data-i18n="edition2Kicker">Material Edit</span>
               <h2>EARTH &amp; STONE</h2>
-              <p>Batu travertine alami dan vas stoneware buatan pengrajin.</p>
-              <a href="shop.html?category=Decor" class="btn btn-light">Shop Decor →</a>
+              <p data-i18n="edition2Desc">Natural travertine stone and handcrafted stoneware vases by independent artisans.</p>
+              <a href="shop.html?category=Decor" class="btn btn-light" data-i18n="edition2Btn">Shop Decor →</a>
             </div>
           </article>
         </div>
       </div>
     </section>
 
-    <!-- FEATURED FLAGSHIP PRODUCTS (PRODUK UNGGULAN) -->
+    <!-- FEATURED FLAGSHIP PRODUCTS -->
     <section class="shop-section">
       <div class="container">
         <div class="section-header">
           <div>
-            <p class="section-kicker">PRODUK UNGGULAN NESTORA</p>
-            <h2 class="section-heading">FEATURED CURATED PIECES</h2>
+            <p class="section-kicker" data-i18n="featuredPiecesKicker">NESTORA FEATURED PICKS</p>
+            <h2 class="section-heading" data-i18n="featuredPiecesTitle">FEATURED CURATED PIECES</h2>
           </div>
 
           <div class="filter-pills" id="collectionsFilterPills" role="tablist" aria-label="Filter featured products">
-            <button class="filter-pill is-active" type="button" data-filter="all">All Featured</button>
-            <button class="filter-pill" type="button" data-filter="Lighting">Lighting</button>
-            <button class="filter-pill" type="button" data-filter="Textiles">Textiles</button>
-            <button class="filter-pill" type="button" data-filter="Decor">Decor</button>
-            <button class="filter-pill" type="button" data-filter="Atmosphere">Atmosphere</button>
+            <button class="filter-pill is-active" type="button" data-filter="all" data-i18n="filterAllFeatured">All Featured</button>
+            <button class="filter-pill" type="button" data-filter="Lighting" data-i18n="catLighting">Lighting</button>
+            <button class="filter-pill" type="button" data-filter="Textiles" data-i18n="catTextiles">Textiles</button>
+            <button class="filter-pill" type="button" data-filter="Decor" data-i18n="catDecor">Decor</button>
+            <button class="filter-pill" type="button" data-filter="Atmosphere" data-i18n="catAtmosphere">Atmosphere</button>
           </div>
         </div>
 
         <div class="products-grid" id="collectionsGrid"></div>
 
         <div class="section-cta-bar">
-          <p>Ingin melihat katalog lengkap 40 produk dari seluruh kategori?</p>
-          <a href="shop.html" class="btn btn-primary">Browse All 40 Products in Shop →</a>
+          <p data-i18n="collectionsCtaText">Want to explore the complete catalog of 40 products across every category?</p>
+          <a href="shop.html" class="btn btn-primary" data-i18n="collectionsCtaBtn">Browse All 40 Products in Shop →</a>
         </div>
       </div>
     </section>
@@ -158,42 +162,42 @@
             </span>
             <span class="brand-text">
               <span class="brand-name">NESTORA</span>
-              <span class="brand-tagline">Home Lives Brighter</span>
+              <span class="brand-tagline" data-i18n="brandTagline">Home Lives Brighter</span>
             </span>
           </a>
-          <p class="footer-about">
+          <p class="footer-about" data-i18n="footerAbout">
             Curated home essentials that bring warmth, calm, and enduring beauty to modern living spaces.
           </p>
         </div>
 
         <div class="footer-links">
           <div>
-            <h3>Shop</h3>
-            <a href="shop.html?category=Lighting">Lighting</a>
-            <a href="shop.html?category=Textiles">Textiles</a>
-            <a href="shop.html?category=Decor">Decor</a>
-            <a href="shop.html?category=Atmosphere">Atmosphere</a>
+            <h3 data-i18n="footerShopHeading">Shop</h3>
+            <a href="shop.html?category=Lighting" data-i18n="catLighting">Lighting</a>
+            <a href="shop.html?category=Textiles" data-i18n="catTextiles">Textiles</a>
+            <a href="shop.html?category=Decor" data-i18n="catDecor">Decor</a>
+            <a href="shop.html?category=Atmosphere" data-i18n="catAtmosphere">Atmosphere</a>
           </div>
           <div>
-            <h3>Explore</h3>
-            <a href="collections.html">Collections</a>
-            <a href="about.html">About Nestora</a>
-            <a href="contact.html">Contact Studio</a>
+            <h3 data-i18n="footerExploreHeading">Explore</h3>
+            <a href="collections.html" data-i18n="navCollections">Collections</a>
+            <a href="about.html" data-i18n="footerAboutLink">About Nestora</a>
+            <a href="contact.html" data-i18n="footerContactLink">Contact Studio</a>
           </div>
         </div>
 
         <form class="newsletter-form" id="newsletterForm">
-          <h3>Stay Inspired</h3>
-          <p>Receive seasonal lookbooks and early access to limited home releases.</p>
+          <h3 data-i18n="footerNewsletterTitle">Stay Inspired</h3>
+          <p data-i18n="footerNewsletterDesc">Receive seasonal lookbooks and early access to limited home releases.</p>
           <div class="newsletter-input-group">
-            <input type="email" id="newsletterEmail" placeholder="Enter your email" required aria-label="Email address" />
-            <button type="submit" class="btn btn-primary">Join</button>
+            <input type="email" id="newsletterEmail" placeholder="Enter your email" data-i18n-placeholder="footerNewsletterPh" required aria-label="Email address" />
+            <button type="submit" class="btn btn-primary" data-i18n="footerJoinBtn">Join</button>
           </div>
         </form>
       </div>
 
       <div class="footer-bottom">
-        <span>&copy; 2026 Nestora Home Studio. All rights reserved.</span>
+        <span data-i18n="footerRights">&copy; 2026 Nestora Home Studio. All rights reserved.</span>
         <span>hello@nestorahome.studio</span>
       </div>
     </div>
@@ -203,7 +207,7 @@
   <div class="drawer-backdrop" id="drawerBackdrop" hidden></div>
   <aside class="drawer" id="cartDrawer" aria-label="Shopping Bag" hidden>
     <div class="drawer-header">
-      <h2>Your Bag (<span id="drawerCartCount">0</span>)</h2>
+      <h2><span data-i18n="yourBag">Your Bag</span> (<span id="drawerCartCount">0</span>)</h2>
       <button class="icon-btn" id="closeCartBtn" type="button" aria-label="Close bag">
         <svg viewBox="0 0 24 24" fill="none">
           <path d="M6 6L18 18M18 6L6 18" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/>
@@ -217,10 +221,10 @@
     <div class="drawer-body" id="cartItemsContainer"></div>
     <div class="drawer-footer">
       <div class="subtotal-row">
-        <span>Subtotal</span>
+        <span data-i18n="subtotal">Subtotal</span>
         <strong id="cartSubtotal">$0.00</strong>
       </div>
-      <button class="btn btn-primary btn-full" id="checkoutBtn" type="button">Proceed to Checkout</button>
+      <button class="btn btn-primary btn-full" id="checkoutBtn" type="button" data-i18n="checkoutBtn">Proceed to Checkout</button>
     </div>
   </aside>
 

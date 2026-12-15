@@ -21,33 +21,37 @@
         </span>
         <span class="brand-text">
           <span class="brand-name">NESTORA</span>
-          <span class="brand-tagline">Home Lives Brighter</span>
+          <span class="brand-tagline" data-i18n="brandTagline">Home Lives Brighter</span>
         </span>
       </a>
 
       <nav class="main-nav" aria-label="Primary Navigation">
-        <a href="index.html" class="nav-link">Home</a>
+        <a href="index.html" class="nav-link" data-i18n="navHome">Home</a>
         <div class="nav-item has-dropdown">
           <button class="nav-link dropdown-trigger" type="button" aria-expanded="false">
-            Shop
+            <span data-i18n="navShop">Shop</span>
             <svg class="chevron" viewBox="0 0 16 16" fill="none" aria-hidden="true">
               <path d="M4 6L8 10L12 6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
             </svg>
           </button>
           <div class="dropdown-menu">
-            <a href="shop.html" class="dropdown-item">All Products (40)</a>
-            <a href="shop.html?category=Lighting" class="dropdown-item">Lighting (10)</a>
-            <a href="shop.html?category=Textiles" class="dropdown-item">Textiles (10)</a>
-            <a href="shop.html?category=Decor" class="dropdown-item">Decor (10)</a>
-            <a href="shop.html?category=Atmosphere" class="dropdown-item">Atmosphere (10)</a>
+            <a href="shop.html" class="dropdown-item" data-i18n="navAllProducts">All Products (40)</a>
+            <a href="shop.html?category=Lighting" class="dropdown-item" data-i18n="catLightingCount">Lighting (10)</a>
+            <a href="shop.html?category=Textiles" class="dropdown-item" data-i18n="catTextilesCount">Textiles (10)</a>
+            <a href="shop.html?category=Decor" class="dropdown-item" data-i18n="catDecorCount">Decor (10)</a>
+            <a href="shop.html?category=Atmosphere" class="dropdown-item" data-i18n="catAtmosphereCount">Atmosphere (10)</a>
           </div>
         </div>
-        <a href="collections.html" class="nav-link">Collections</a>
-        <a href="about.html" class="nav-link is-active">About</a>
-        <a href="contact.html" class="nav-link">Contact</a>
+        <a href="collections.html" class="nav-link" data-i18n="navCollections">Collections</a>
+        <a href="about.html" class="nav-link is-active" data-i18n="navAbout">About</a>
+        <a href="contact.html" class="nav-link" data-i18n="navContact">Contact</a>
       </nav>
 
       <div class="header-actions">
+        <div class="lang-switch" role="group" aria-label="Language switcher">
+          <button type="button" class="lang-btn is-active" data-lang="en">EN</button>
+          <button type="button" class="lang-btn" data-lang="id">ID</button>
+        </div>
         <button class="icon-btn cart-btn" id="openCartBtn" type="button" aria-label="Shopping Bag">
           <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
             <path d="M6 8H18L19 20H5L6 8Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
@@ -64,11 +68,11 @@
     </div>
 
     <div class="mobile-nav" id="mobileNav" hidden>
-      <a href="index.html" class="mobile-nav-link">Home</a>
-      <a href="shop.html" class="mobile-nav-link">Shop All Categories</a>
-      <a href="collections.html" class="mobile-nav-link">Collections (Featured)</a>
-      <a href="about.html" class="mobile-nav-link is-active">About</a>
-      <a href="contact.html" class="mobile-nav-link">Contact</a>
+      <a href="index.html" class="mobile-nav-link" data-i18n="navHome">Home</a>
+      <a href="shop.html" class="mobile-nav-link" data-i18n="navShopAllMobile">Shop All Categories</a>
+      <a href="collections.html" class="mobile-nav-link" data-i18n="navCollectionsMobile">Collections (Featured)</a>
+      <a href="about.html" class="mobile-nav-link is-active" data-i18n="navAbout">About</a>
+      <a href="contact.html" class="mobile-nav-link" data-i18n="navContact">Contact</a>
     </div>
   </header>
 
@@ -77,11 +81,11 @@
       <div class="container">
         <p class="hero-eyebrow">
           <span class="eyebrow-line" aria-hidden="true"></span>
-          <span>OUR STORY · STUDIO ETHOS</span>
+          <span data-i18n="aboutEyebrow">OUR STORY · STUDIO ETHOS</span>
         </p>
-        <h1 class="page-title">CALM OBJECTS FOR DAILY RITUALS</h1>
-        <p class="page-lead">
-          Setiap produk Nestora dirancang dengan material jujur dan siluet abadi agar rumah menjadi tempat paling nyaman untuk pulang.
+        <h1 class="page-title" data-i18n="aboutTitle">CALM OBJECTS FOR DAILY RITUALS</h1>
+        <p class="page-lead" data-i18n="aboutLead">
+          Every Nestora piece is designed with honest materials and timeless silhouettes so your home feels like the warmest place to return to.
         </p>
       </div>
     </section>
@@ -89,28 +93,28 @@
     <section class="story-section">
       <div class="container story-grid">
         <div class="story-copy">
-          <p class="section-kicker">CRAFTSMANSHIP</p>
-          <h2 class="section-heading">HONEST MATERIALS, SLOW PRODUCTION</h2>
-          <p class="story-text">
-            Kami bekerja sama dengan studio keramik independen, penenun linen Eropa, serta peracik aroma botani untuk menghadirkan koleksi rumah yang hangat tanpa kesan berlebihan.
+          <p class="section-kicker" data-i18n="aboutKicker">CRAFTSMANSHIP</p>
+          <h2 class="section-heading" data-i18n="aboutHeading">HONEST MATERIALS, SLOW PRODUCTION</h2>
+          <p class="story-text" data-i18n="aboutText">
+            We partner with independent ceramic studios, European linen weavers, and botanical fragrance makers to bring warm, unhurried home collections without excess.
           </p>
           <div class="story-pillars">
             <div class="pillar">
-              <strong>Kiln-Fired Stoneware</strong>
-              <span>Tanah liat alami dengan glasir matte yang tahan lama.</span>
+              <strong data-i18n="aboutPillar1Title">Kiln-Fired Stoneware</strong>
+              <span data-i18n="aboutPillar1Desc">Natural clay vessels finished in durable matte glazes.</span>
             </div>
             <div class="pillar">
-              <strong>Botanical Wax</strong>
-              <span>Campuran soy &amp; beeswax bebas parafin untuk pembakaran bersih.</span>
+              <strong data-i18n="aboutPillar2Title">Botanical Wax</strong>
+              <span data-i18n="aboutPillar2Desc">Paraffin-free soy &amp; beeswax blend for a clean, steady burn.</span>
             </div>
             <div class="pillar">
-              <strong>Belgian Flax Linen</strong>
-              <span>Serat linen breathable yang semakin lembut seiring waktu.</span>
+              <strong data-i18n="aboutPillar3Title">Belgian Flax Linen</strong>
+              <span data-i18n="aboutPillar3Desc">Breathable flax fibers that soften gracefully over time.</span>
             </div>
           </div>
           <div class="hero-cta-group" style="margin-top: 28px; margin-bottom: 0;">
-            <a href="shop.html" class="btn btn-primary">Explore 40 Products →</a>
-            <a href="collections.html" class="btn btn-outline">View Featured Edits</a>
+            <a href="shop.html" class="btn btn-primary" data-i18n="aboutCta1">Explore 40 Products →</a>
+            <a href="collections.html" class="btn btn-outline" data-i18n="aboutCta2">View Featured Edits</a>
           </div>
         </div>
 
@@ -133,40 +137,40 @@
             </span>
             <span class="brand-text">
               <span class="brand-name">NESTORA</span>
-              <span class="brand-tagline">Home Lives Brighter</span>
+              <span class="brand-tagline" data-i18n="brandTagline">Home Lives Brighter</span>
             </span>
           </a>
-          <p class="footer-about">Curated home essentials that bring warmth, calm, and enduring beauty to modern living spaces.</p>
+          <p class="footer-about" data-i18n="footerAbout">Curated home essentials that bring warmth, calm, and enduring beauty to modern living spaces.</p>
         </div>
 
         <div class="footer-links">
           <div>
-            <h3>Shop</h3>
-            <a href="shop.html?category=Lighting">Lighting</a>
-            <a href="shop.html?category=Textiles">Textiles</a>
-            <a href="shop.html?category=Decor">Decor</a>
-            <a href="shop.html?category=Atmosphere">Atmosphere</a>
+            <h3 data-i18n="footerShopHeading">Shop</h3>
+            <a href="shop.html?category=Lighting" data-i18n="catLighting">Lighting</a>
+            <a href="shop.html?category=Textiles" data-i18n="catTextiles">Textiles</a>
+            <a href="shop.html?category=Decor" data-i18n="catDecor">Decor</a>
+            <a href="shop.html?category=Atmosphere" data-i18n="catAtmosphere">Atmosphere</a>
           </div>
           <div>
-            <h3>Explore</h3>
-            <a href="collections.html">Collections</a>
-            <a href="about.html">About Nestora</a>
-            <a href="contact.html">Contact Studio</a>
+            <h3 data-i18n="footerExploreHeading">Explore</h3>
+            <a href="collections.html" data-i18n="navCollections">Collections</a>
+            <a href="about.html" data-i18n="footerAboutLink">About Nestora</a>
+            <a href="contact.html" data-i18n="footerContactLink">Contact Studio</a>
           </div>
         </div>
 
         <form class="newsletter-form" id="newsletterForm">
-          <h3>Stay Inspired</h3>
-          <p>Receive seasonal lookbooks and early access to limited home releases.</p>
+          <h3 data-i18n="footerNewsletterTitle">Stay Inspired</h3>
+          <p data-i18n="footerNewsletterDesc">Receive seasonal lookbooks and early access to limited home releases.</p>
           <div class="newsletter-input-group">
-            <input type="email" id="newsletterEmail" placeholder="Enter your email" required aria-label="Email address" />
-            <button type="submit" class="btn btn-primary">Join</button>
+            <input type="email" id="newsletterEmail" placeholder="Enter your email" data-i18n-placeholder="footerNewsletterPh" required aria-label="Email address" />
+            <button type="submit" class="btn btn-primary" data-i18n="footerJoinBtn">Join</button>
           </div>
         </form>
       </div>
 
       <div class="footer-bottom">
-        <span>&copy; 2026 Nestora Home Studio. All rights reserved.</span>
+        <span data-i18n="footerRights">&copy; 2026 Nestora Home Studio. All rights reserved.</span>
         <span>hello@nestorahome.studio</span>
       </div>
     </div>
@@ -175,7 +179,7 @@
   <div class="drawer-backdrop" id="drawerBackdrop" hidden></div>
   <aside class="drawer" id="cartDrawer" aria-label="Shopping Bag" hidden>
     <div class="drawer-header">
-      <h2>Your Bag (<span id="drawerCartCount">0</span>)</h2>
+      <h2><span data-i18n="yourBag">Your Bag</span> (<span id="drawerCartCount">0</span>)</h2>
       <button class="icon-btn" id="closeCartBtn" type="button" aria-label="Close bag">
         <svg viewBox="0 0 24 24" fill="none"><path d="M6 6L18 18M18 6L6 18" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
       </button>
@@ -186,8 +190,8 @@
     </div>
     <div class="drawer-body" id="cartItemsContainer"></div>
     <div class="drawer-footer">
-      <div class="subtotal-row"><span>Subtotal</span><strong id="cartSubtotal">$0.00</strong></div>
-      <button class="btn btn-primary btn-full" id="checkoutBtn" type="button">Proceed to Checkout</button>
+      <div class="subtotal-row"><span data-i18n="subtotal">Subtotal</span><strong id="cartSubtotal">$0.00</strong></div>
+      <button class="btn btn-primary btn-full" id="checkoutBtn" type="button" data-i18n="checkoutBtn">Proceed to Checkout</button>
     </div>
   </aside>
 
