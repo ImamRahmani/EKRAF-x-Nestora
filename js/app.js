@@ -502,7 +502,110 @@
     });
   }
 
+  // FALLING AUTUMN LEAVES ANIMATION
+  function initFallingLeaves() {
+    if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      return;
+    }
+
+    const leafSvgs = [
+      // Maple / Autumn leaf
+      '<svg viewBox="0 0 32 32" fill="currentColor" aria-hidden="true"><path d="M16 2L18.8 8.6L25.4 7.2L22.5 13.4L29 15.8L22.8 19.3L24.6 24.4L17.4 22.1L16.8 30H15.2L14.6 22.1L7.4 24.4L9.2 19.3L3 15.8L9.5 13.4L6.6 7.2L13.2 8.6L16 2Z"/></svg>',
+      // Oak / Oval botanical leaf
+      '<svg viewBox="0 0 32 32" fill="currentColor" aria-hidden="true"><path d="M16 3C10.5 7.5 7 13.5 7.5 19.5C7.9 23.8 11.2 26.8 15.2 27.3V30H16.8V27.3C20.8 26.8 24.1 23.8 24.5 19.5C25 13.5 21.5 7.5 16 3ZM16 8.2C18.7 11.4 20.1 15.1 19.8 18.8C19.6 21.4 18 23.3 16 24C14 23.3 12.4 21.4 12.2 18.8C11.9 15.1 13.3 11.4 16 8.2Z"/></svg>'
+    ];
+    const palette = ['#d47a45', '#c99252', '#e4b378', '#b85d32', '#f0c994'];
+    const layer = document.createElement('div');
+    layer.className = 'falling-leaves-layer';
+    layer.setAttribute('aria-hidden', 'true');
+
+    const leafCount = window.innerWidth < 640 ? 12 : 22;
+    for (let i = 0; i < leafCount; i++) {
+      const leaf = document.createElement('div');
+      leaf.className = 'falling-leaf';
+
+      const size = 16 + Math.round(Math.random() * 18);
+      const startX = (Math.random() * 98).toFixed(2);
+      const drift = (-70 + Math.random() * 140).toFixed(0);
+      const fallDuration = (9 + Math.random() * 8).toFixed(2);
+      const fallDelay = (-Math.random() * 16).toFixed(2);
+      const swayDuration = (3.4 + Math.random() * 2.8).toFixed(2);
+      const swayDelay = (-Math.random() * 4).toFixed(2);
+      const opacity = (0.45 + Math.random() * 0.38).toFixed(2);
+      const color = palette[i % palette.length];
+
+      leaf.style.setProperty('--leaf-x', `${startX}%`);
+      leaf.style.setProperty('--leaf-size', `${size}px`);
+      leaf.style.setProperty('--leaf-drift', `${drift}px`);
+      leaf.style.setProperty('--leaf-duration', `${fallDuration}s`);
+      leaf.style.setProperty('--leaf-delay', `${fallDelay}s`);
+      leaf.style.setProperty('--sway-duration', `${swayDuration}s`);
+      leaf.style.setProperty('--sway-delay', `${swayDelay}s`);
+      leaf.style.setProperty('--leaf-opacity', opacity);
+      leaf.style.setProperty('--leaf-color', color);
+
+      const inner = document.createElement('span');
+      inner.className = 'falling-leaf-inner';
+      inner.innerHTML = leafSvgs[i % leafSvgs.length];
+      leaf.appendChild(inner);
+      layer.appendChild(leaf);
+    }
+
+    document.body.appendChild(layer);
+  }
+
+  // SMOOTH MULTI-PAGE TRANSITIONS
+  function initPageTransitions() {
+    if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      return;
+    }
+
+    window.addEventListener('pageshow', () => {
+      document.body.classList.remove('is-page-leaving');
+    });
+
+    document.addEventListener('click', (e) => {
+      if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) {
+        return;
+      }
+
+      const link = e.target.closest('a[href]');
+      if (!link) return;
+      if (link.target && link.target !== '_self') return;
+      if (link.hasAttribute('download')) return;
+
+      const rawHref = link.getAttribute('href');
+      if (!rawHref || rawHref.startsWith('#') || rawHref.startsWith('mailto:') || rawHref.startsWith('tel:')) {
+        return;
+      }
+
+      let targetUrl;
+      try {
+        targetUrl = new URL(link.href, window.location.href);
+      } catch {
+        return;
+      }
+
+      if (targetUrl.origin !== window.location.origin) return;
+      if (
+        targetUrl.pathname === window.location.pathname &&
+        targetUrl.search === window.location.search &&
+        targetUrl.hash
+      ) {
+        return;
+      }
+
+      e.preventDefault();
+      document.body.classList.add('is-page-leaving');
+      setTimeout(() => {
+        window.location.href = targetUrl.href;
+      }, 220);
+    });
+  }
+
   // BOOTSTRAP
+  initPageTransitions();
+  initFallingLeaves();
   setupNavigation();
   setupSharedModalsAndForms();
   updateCartUI();
