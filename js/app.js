@@ -1,60 +1,18 @@
 (() => {
   const FREE_SHIPPING_THRESHOLD = 50;
   const CATEGORIES = ['Lighting', 'Textiles', 'Decor', 'Atmosphere'];
-  const CATEGORY_KEYS = {
-    Lighting: 'catLighting',
-    Textiles: 'catTextiles',
-    Decor: 'catDecor',
-    Atmosphere: 'catAtmosphere'
-  };
-
   const data = window.NESTORA_DATA || { products: [], featuredCollections: [] };
-  const i18n = window.NESTORA_I18N || { en: {}, id: {} };
   const PRODUCTS = data.products;
   const FEATURED_SLIDES = data.featuredCollections;
 
   const state = {
     page: document.body.dataset.page || 'home',
-    lang: loadLang(),
     filter: 'all',
     sort: 'featured',
     searchQuery: '',
     featuredIdx: 0,
     cart: loadStorage('nestora_cart', [])
   };
-
-  let rerenderCallbacks = [];
-
-  function loadLang() {
-    try {
-      const saved = localStorage.getItem('nestora_lang');
-      return saved === 'id' ? 'id' : 'en';
-    } catch {
-      return 'en';
-    }
-  }
-
-  function saveLang(lang) {
-    try {
-      localStorage.setItem('nestora_lang', lang);
-    } catch {
-      // Ignore storage failures
-    }
-  }
-
-  function t(key, vars = {}) {
-    const dict = i18n[state.lang] || i18n.en || {};
-    let str = dict[key] !== undefined ? dict[key] : (i18n.en && i18n.en[key]) || key;
-    Object.keys(vars).forEach((k) => {
-      str = str.replace(new RegExp(`\\{${k}\\}`, 'g'), vars[k]);
-    });
-    return str;
-  }
-
-  function getCategoryLabel(cat) {
-    const key = CATEGORY_KEYS[cat];
-    return key ? t(key) : cat;
-  }
 
   function loadStorage(key, fallback) {
     try {
@@ -86,46 +44,6 @@
     showToast._timer = setTimeout(() => {
       toast.hidden = true;
     }, 2600);
-  }
-
-  // LANGUAGE APPLICATION
-  function applyLanguage() {
-    document.documentElement.lang = state.lang;
-
-    document.querySelectorAll('.lang-btn').forEach((btn) => {
-      btn.classList.toggle('is-active', btn.getAttribute('data-lang') === state.lang);
-    });
-
-    document.querySelectorAll('[data-i18n]').forEach((el) => {
-      const key = el.getAttribute('data-i18n');
-      el.textContent = t(key);
-    });
-
-    document.querySelectorAll('[data-i18n-html]').forEach((el) => {
-      const key = el.getAttribute('data-i18n-html');
-      el.innerHTML = t(key);
-    });
-
-    document.querySelectorAll('[data-i18n-placeholder]').forEach((el) => {
-      const key = el.getAttribute('data-i18n-placeholder');
-      el.placeholder = t(key);
-    });
-
-    updateCartUI();
-    rerenderCallbacks.forEach((fn) => fn());
-  }
-
-  function setupLanguageSwitcher() {
-    document.querySelectorAll('.lang-btn').forEach((btn) => {
-      btn.addEventListener('click', () => {
-        const nextLang = btn.getAttribute('data-lang');
-        if (!nextLang || nextLang === state.lang) return;
-        state.lang = nextLang;
-        saveLang(nextLang);
-        applyLanguage();
-        showToast(t('toastLangChanged'));
-      });
-    });
   }
 
   // NAVIGATION (Shop dropdown + mobile drawer)
@@ -165,7 +83,7 @@
     }
   }
 
-  // PRODUCT CARD TEMPLATE
+  // PRODUCT CARD TEMPLATE (No wishlist/love button)
   function createProductCardHTML(product) {
     return `
       <article class="product-card" data-product-id="${product.id}">
@@ -175,14 +93,14 @@
             <span class="product-tag">${product.tag}</span>
           </div>
           <div class="product-meta">
-            <span class="product-cat">${getCategoryLabel(product.category)}</span>
+            <span class="product-cat">${product.category}</span>
             <h3 class="product-title" data-action="quickview" data-id="${product.id}">${product.name}</h3>
             <p class="product-sub">${product.subtitle}</p>
           </div>
         </div>
         <div class="product-bottom">
           <span class="product-price">${formatPrice(product.price)}</span>
-          <button class="add-btn" type="button" data-action="add" data-id="${product.id}">${t('addToBag')}</button>
+          <button class="add-btn" type="button" data-action="add" data-id="${product.id}">Add to Bag</button>
         </div>
       </article>
     `;
@@ -211,10 +129,10 @@
 
     function renderFeaturedSlide() {
       const slide = FEATURED_SLIDES[state.featuredIdx];
-      if (!slide || !eyebrowEl) return;
-      eyebrowEl.textContent = state.lang === 'id' && slide.eyebrowId ? slide.eyebrowId : slide.eyebrow;
+      if (!slide) return;
+      eyebrowEl.textContent = slide.eyebrow;
       titleEl.textContent = slide.title;
-      descEl.textContent = state.lang === 'id' && slide.descId ? slide.descId : slide.desc;
+      descEl.textContent = slide.desc;
       imgEl.src = slide.image;
       imgEl.alt = slide.title;
     }
@@ -231,16 +149,11 @@
     }
 
     const homeFeaturedGrid = document.getElementById('homeFeaturedGrid');
-    function renderHomeFeatured() {
-      if (!homeFeaturedGrid) return;
+    if (homeFeaturedGrid) {
       const featuredItems = PRODUCTS.filter((p) => p.featured).slice(0, 4);
       homeFeaturedGrid.innerHTML = featuredItems.map(createProductCardHTML).join('');
+      bindProductGridEvents(homeFeaturedGrid);
     }
-
-    bindProductGridEvents(homeFeaturedGrid);
-    rerenderCallbacks.push(renderFeaturedSlide, renderHomeFeatured);
-    renderFeaturedSlide();
-    renderHomeFeatured();
   }
 
   // COLLECTIONS PAGE INIT (PRODUK UNGGULAN)
@@ -264,7 +177,6 @@
     });
 
     bindProductGridEvents(grid);
-    rerenderCallbacks.push(renderCollections);
     renderCollections();
   }
 
@@ -310,31 +222,29 @@
           (p) =>
             p.name.toLowerCase().includes(q) ||
             p.category.toLowerCase().includes(q) ||
-            getCategoryLabel(p.category).toLowerCase().includes(q) ||
             p.subtitle.toLowerCase().includes(q) ||
             p.description.toLowerCase().includes(q)
         );
       }
 
       filtered = sortList(filtered);
-      countLabel.textContent = t(
-        filtered.length === 1 ? 'showingProducts' : 'showingProductsPlural',
-        { n: filtered.length }
-      );
+      countLabel.textContent = `Showing ${filtered.length} product${filtered.length === 1 ? '' : 's'}`;
 
       if (filtered.length === 0) {
-        container.innerHTML = `<div class="empty-state">${t('noSearchMatch')}</div>`;
+        container.innerHTML =
+          '<div class="empty-state">No products match your search. Try another keyword or clear filters.</div>';
         return;
       }
 
+      // When viewing All without a search query, group clearly into 4 sections of 10 products each
       if (state.filter === 'all' && !q) {
         container.innerHTML = CATEGORIES.map((cat) => {
           const groupItems = sortList(filtered.filter((p) => p.category === cat));
           return `
-            <section class="category-group-block" aria-label="${getCategoryLabel(cat)}">
+            <section class="category-group-block" aria-label="${cat} category">
               <div class="category-group-header">
-                <h2>${getCategoryLabel(cat)}</h2>
-                <span>${t('distinctProducts')}</span>
+                <h2>${cat}</h2>
+                <span>${groupItems.length} Distinct Products</span>
               </div>
               <div class="products-grid">
                 ${groupItems.map(createProductCardHTML).join('')}
@@ -384,11 +294,10 @@
 
     bindProductGridEvents(container);
     syncFilterPills();
-    rerenderCallbacks.push(renderShop);
     renderShop();
   }
 
-  // CART LOGIC
+  // CART LOGIC (SHARED ACROSS ALL PAGES)
   function addToCart(productId, qty = 1) {
     const product = PRODUCTS.find((p) => p.id === productId);
     if (!product) return;
@@ -399,7 +308,7 @@
 
     saveStorage('nestora_cart', state.cart);
     updateCartUI();
-    showToast(t('toastAdded', { name: product.name }));
+    showToast(`Added "${product.name}" to your bag`);
   }
 
   function updateCartQty(productId, delta) {
@@ -443,11 +352,12 @@
     shippingFill.style.width = `${progress}%`;
     shippingMsg.innerHTML =
       remaining === 0
-        ? t('shippingUnlocked')
-        : t('shippingRemaining', { amount: formatPrice(remaining) });
+        ? 'You unlocked <strong>Complimentary Shipping</strong>!'
+        : `Add <strong>${formatPrice(remaining)}</strong> more for complimentary shipping`;
 
     if (state.cart.length === 0) {
-      container.innerHTML = `<div class="empty-state">${t('emptyBag')}</div>`;
+      container.innerHTML =
+        '<div class="empty-state">Your bag is currently empty.<br/>Explore our curated home essentials to begin.</div>';
       return;
     }
 
@@ -461,7 +371,7 @@
             <div class="cart-item-info">
               <div class="cart-item-top">
                 <strong>${p.name}</strong>
-                <button class="text-link-btn" type="button" data-cart-remove="${p.id}">${t('removeBtn')}</button>
+                <button class="text-link-btn" type="button" data-cart-remove="${p.id}">Remove</button>
               </div>
               <div class="cart-item-bottom">
                 <div class="qty-control">
@@ -505,14 +415,14 @@
         <img src="${p.image}" alt="${p.name}" />
       </div>
       <div class="qv-details">
-        <span class="product-cat">${getCategoryLabel(p.category)} · ${p.tag}</span>
+        <span class="product-cat">${p.category} · ${p.tag}</span>
         <h2 id="qvTitle">${p.name}</h2>
         <div class="qv-price">${formatPrice(p.price)}</div>
         <p class="qv-desc">${p.description}</p>
         <ul class="qv-specs">
           ${p.specs.map((s) => `<li>• ${s}</li>`).join('')}
         </ul>
-        <button class="btn btn-primary btn-full" type="button" id="qvAddBtn">${t('qvAddToBag', { price: formatPrice(p.price) })}</button>
+        <button class="btn btn-primary btn-full" type="button" id="qvAddBtn">Add to Bag — ${formatPrice(p.price)}</button>
       </div>
     `;
     modal.hidden = false;
@@ -556,14 +466,14 @@
     if (checkoutBtn) {
       checkoutBtn.addEventListener('click', () => {
         if (state.cart.length === 0) {
-          showToast(t('toastEmptyCheckout'));
+          showToast('Add an item to your bag before checking out');
           return;
         }
         state.cart = [];
         saveStorage('nestora_cart', state.cart);
         updateCartUI();
         closeAllOverlays();
-        showToast(t('toastOrderPlaced'));
+        showToast('Thank you! Your Nestora demo order has been placed.');
       });
     }
 
@@ -573,7 +483,7 @@
         e.preventDefault();
         const input = document.getElementById('newsletterEmail');
         if (!input.value.trim()) return;
-        showToast(t('toastNewsletter', { email: input.value.trim() }));
+        showToast(`Subscribed ${input.value.trim()} to Nestora updates`);
         input.value = '';
       });
     }
@@ -582,7 +492,7 @@
     if (contactForm) {
       contactForm.addEventListener('submit', (e) => {
         e.preventDefault();
-        showToast(t('toastContact'));
+        showToast('Message received! Our Nestora studio team will reply shortly.');
         contactForm.reset();
       });
     }
@@ -599,7 +509,9 @@
     }
 
     const leafSvgs = [
+      // Maple / Autumn leaf
       '<svg viewBox="0 0 32 32" fill="currentColor" aria-hidden="true"><path d="M16 2L18.8 8.6L25.4 7.2L22.5 13.4L29 15.8L22.8 19.3L24.6 24.4L17.4 22.1L16.8 30H15.2L14.6 22.1L7.4 24.4L9.2 19.3L3 15.8L9.5 13.4L6.6 7.2L13.2 8.6L16 2Z"/></svg>',
+      // Oak / Oval botanical leaf
       '<svg viewBox="0 0 32 32" fill="currentColor" aria-hidden="true"><path d="M16 3C10.5 7.5 7 13.5 7.5 19.5C7.9 23.8 11.2 26.8 15.2 27.3V30H16.8V27.3C20.8 26.8 24.1 23.8 24.5 19.5C25 13.5 21.5 7.5 16 3ZM16 8.2C18.7 11.4 20.1 15.1 19.8 18.8C19.6 21.4 18 23.3 16 24C14 23.3 12.4 21.4 12.2 18.8C11.9 15.1 13.3 11.4 16 8.2Z"/></svg>'
     ];
     const palette = ['#d47a45', '#c99252', '#e4b378', '#b85d32', '#f0c994'];
@@ -695,12 +607,10 @@
   initPageTransitions();
   initFallingLeaves();
   setupNavigation();
-  setupLanguageSwitcher();
   setupSharedModalsAndForms();
+  updateCartUI();
 
   if (state.page === 'home') initHomePage();
   if (state.page === 'collections') initCollectionsPage();
   if (state.page === 'shop') initShopPage();
-
-  applyLanguage();
 })();
